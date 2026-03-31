@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>찬숙님 생일 선물 출금 서비스</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Step 1: Welcome Screen -->
+        <div id="step1" class="step active">
+            <div class="header">
+                <div class="bank-icon">🏦</div>
+                <div class="bank-name">
+                    <div class="bank-title">오백은행</div>
+                    <div class="bank-subtitle">HYEBIN BANK</div>
+                </div>
+            </div>
+            <div class="content">
+                <h1>💜환영합니다 찬숙님💜</h1>
+                <p class="message">생일 선물 출금 서비스를 이용하시려면<br>출금하기 버튼을 눌러주세요</p>
+                <button class="btn-primary" onclick="goToStep2()">출금하기</button>
+                <button class="btn-secondary" onclick="goBack()">처음으로</button>
+            </div>
+        </div>
+
+        <!-- Step 2: PIN Entry -->
+        <div id="step2" class="step">
+            <div class="header">
+                <div class="bank-icon">🏦</div>
+                <div class="bank-name">
+                    <div class="bank-title">오백은행</div>
+                    <div class="bank-subtitle">LOVE BANK</div>
+                </div>
+            </div>
+            <div class="content">
+                <h1>본인 인증</h1>
+                <p class="message">비밀번호 4자리를 입력하세요</p>
+
+                <div class="pin-display">
+                    <div class="pin-dot" id="dot1"></div>
+                    <div class="pin-dot" id="dot2"></div>
+                    <div class="pin-dot" id="dot3"></div>
+                    <div class="pin-dot" id="dot4"></div>
+                </div>
+
+                <div class="keypad">
+                    <button class="key" onclick="enterPin('1')">1</button>
+                    <button class="key" onclick="enterPin('2')">2</button>
+                    <button class="key" onclick="enterPin('3')">3</button>
+                    <button class="key" onclick="enterPin('4')">4</button>
+                    <button class="key" onclick="enterPin('5')">5</button>
+                    <button class="key" onclick="enterPin('6')">6</button>
+                    <button class="key" onclick="enterPin('7')">7</button>
+                    <button class="key" onclick="enterPin('8')">8</button>
+                    <button class="key" onclick="enterPin('9')">9</button>
+                    <button class="key key-clear" onclick="clearPin()">지우기</button>
+                    <button class="key" onclick="enterPin('0')">0</button>
+                    <button class="key key-submit" onclick="submitPin()">확인</button>
+                </div>
+
+                <p class="error-message" id="errorMessage"></p>
+            </div>
+        </div>
+
+        <!-- Step 3: Completion Screen -->
+        <div id="step3" class="step">
+            <div class="header">
+                <div class="bank-icon">🏦</div>
+                <div class="bank-name">
+                    <div class="bank-title">오백은행</div>
+                    <div class="bank-subtitle">LOVE BANK</div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="confetti-container" id="confettiContainer"></div>
+                <div class="icon success">✓</div>
+                <h1 class="celebration-text">본인 인증이<br>완료되었습니다!</h1>
+                <div class="card-animation">
+                    <div class="card">💳</div>
+                    <div class="arrow">→</div>
+                </div>
+                <p class="message">카드를 넣으시면 출금이 완료됩니다<br>카드를 넣어주세요</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="birthdaySong" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
